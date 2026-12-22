@@ -1,6 +1,6 @@
 import Tache from './Tache.jsx'
 
-function ListeTaches({ taches }) {
+function ListeTaches({ taches, onBasculer, onSupprimer }) {
   if (taches.length === 0) {
     return <p className="vide">Aucune tâche à afficher.</p>
   }
@@ -12,6 +12,9 @@ function ListeTaches({ taches }) {
           key={tache.id}
           titre={tache.titre}
           terminee={tache.terminee}
+          id={tache.id}
+          onBasculer={onBasculer}
+          onSupprimer={onSupprimer}
         />
       ))}
     </ul>
